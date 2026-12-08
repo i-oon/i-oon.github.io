@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Robotics projects and research by Disthorn Suttawet, a robotics and automation engineering student at FIBO, KMUTT.">
+<title>Disthorn Suttawet · Robotics Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="wordmark" href="#top">Disthorn <span>✦</span></a>
+    <div class="nav-links"><a href="#work">Projects</a><a href="#about">About</a><a class="pill" href="#contact">Contact</a></div>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <p class="eyebrow">Robotics &amp; automation · FIBO, KMUTT</p>
+      <h1 id="name">Disthorn<br><em>Suttawet</em></h1>
+      <p class="lede">I build robots that move, see, and find their way. My work spans quadruped locomotion, autonomous racing, and robot control.</p>
+      <a class="pill primary" href="#work">Explore my projects</a>
+    </div>
+    <figure class="hero-print">
+      <div class="tape" aria-hidden="true"></div>
+      <img src="quadruped.svg" alt="Illustrated quadruped robot with four articulated legs on gridded notebook paper" width="560" height="420" fetchpriority="high">
+      <figcaption>Quadruped locomotion <span aria-hidden="true">✧</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="section-heading"><h2 id="work-title">Selected <em>projects</em></h2></div>
+    <div class="project-grid">
+      <article class="project pink">
+        <span class="category">Legged robotics · Jun–Jul 2026</span>
+        <h3>From simulation to the Unitree B1</h3>
+        <p>Built a sim-to-real pipeline for a quadruped locomotion policy during my Brain Lab internship at VISTEC.</p>
+        <details><summary>Project notes</summary><p>I configured the robot model, integrated the simulation and hardware environments, and implemented control interfaces. I then trained, tested, and deployed the locomotion policy.</p></details>
+      </article>
+      <article class="project blue">
+        <span class="category">Autonomous vehicles · Jan–May 2026</span>
+        <h3>F1TENTH autonomous racing</h3>
+        <p>Developed navigation and obstacle avoidance for a 1/10-scale Ackermann-steered race car.</p>
+        <details><summary>Project notes</summary><p>I used 2D LiDAR for mapping and integrated autonomous driving control for the platform. I also implemented obstacle avoidance for racing.</p></details>
+      </article>
+      <article class="project cream">
+        <span class="category">Robot control · Jan–May 2025</span>
+        <h3>Two-joint robotic arm plotter</h3>
+        <p>Designed the control system for a prismatic–revolute arm and achieved less than 0.2 mm error on both joints.</p>
+        <details><summary>Project notes</summary><p>I combined PID control and trajectory generation with Kalman filtering, compensation techniques, and DC motor parameter estimation.</p></details>
+      </article>
+      <article class="project cream">
+        <span class="category">Perception · Aug–Dec 2025</span>
+        <h3>Tomato surface inspection</h3>
+        <p>Contributed to a machine vision algorithm that estimates the depth of cracks for quality inspection.</p>
+        <details><summary>Project notes</summary><p>I used OpenCV to demonstrate structured-light depth inspection, with the aim of assessing surface cracks rather than only detecting their presence.</p></details>
+      </article>
+    </div>
+    <div class="notebook">
+      <h3>More project notes</h3>
+      <details><summary>Quadruped gait transitions</summary><p>Studied residual policy learning and implemented the hierarchical Allgaits framework, combining central pattern generators with reinforcement learning for continuous gait transitions on the Unitree B1.</p></details>
+      <details><summary>CARVER mobile robot localization</summary><p>Built a ROS-based localization system using vehicle kinematics and explored Fast-LIO SLAM, Pure Pursuit, Stanley, and combined path-following controllers.</p></details>
+      <details><summary>Rotary inverted pendulum</summary><p>Modeled and simulated the pendulum, derived its kinematics and dynamics for LQR and energy-based control, and generated a URDF for visualization in ROS.</p></details>
+      <details><summary>Autonomous motion prediction</summary><p>Explored the Waymo Open Motion Dataset and used PyTorch to study multimodal motion prediction.</p></details>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">A little <em>about me</em></h2>
+      <p>I study Robotics and Automation at the Institute of Field Robotics, King Mongkut’s University of Technology Thonburi. I’m interested in how learning-based control can transfer from a simulator to hardware, and across robots with different body structures.</p>
+      <p>At FIBO, I’ve also worked as a teaching assistant for programming, robotics experimentation, and control engineering, and served as Student Union Secretary.</p>
+      <p><a href="high-school/">Browse my high school portfolio</a></p>
+    </div>
+    <aside class="research">
+      <span class="category">Current research · Brain Lab, VISTEC</span>
+      <h3>Locomotion across robot bodies</h3>
+      <p>I’m exploring how visual latent action world models and reinforcement learning can help transfer locomotion between robots with different morphologies.</p>
+    </aside>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <svg viewBox="0 0 76 42" width="70" height="39" aria-hidden="true"><path d="M37 19C27 7 11 1 7 10c-4 9 1 19 11 17 8-2 14-4 19-6m2-2C49 7 65 1 69 10c4 9-1 19-11 17-8-2-14-4-19-6M37 23 28 38l-5-6-7 1m23-10 9 15 5-6 7 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="20" rx="4" ry="5" fill="#FADADD" stroke="currentColor" stroke-width="1.6"/></svg>
+    <h2 id="contact-title">Let’s <em>talk robotics</em></h2>
+    <a class="pill primary" href="mailto:ioonza1d@gmail.com">Email Disthorn</a>
+  </section>
+</main>
+<footer class="wrap footer"><span>Disthorn Suttawet</span><a href="#top">Back to top</a></footer>
+</body>
+</html>
