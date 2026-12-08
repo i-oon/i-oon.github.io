@@ -6,29 +6,44 @@
 <meta name="description" content="Robotics projects and research by Disthorn Suttawet, a robotics and automation engineering student at FIBO, KMUTT.">
 <title>Disthorn Suttawet · Robotics Portfolio</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="diary.css">
+<script>
+  if (['#fra502', '#multiverse-mission', '#fra532', '#fra532-planning'].includes(location.hash)) {
+    location.replace('class-projects.html' + location.hash);
+  }
+</script>
 </head>
-<body>
+<body class="portfolio-page">
 <a class="skip" href="#main">Skip to content</a>
+<div class="diary-frame">
 <header class="site-header" id="top">
   <nav class="wrap" aria-label="Main navigation">
-    <a class="wordmark" href="#top">Disthorn <span>✦</span></a>
-    <div class="nav-links"><a href="#work">Projects</a><a href="#about">About</a><a class="pill" href="#contact">Contact</a></div>
+    <a class="wordmark" href="#top">Disthorn <span aria-hidden="true">୨୧</span></a>
+    <div class="nav-links"><a href="#work">Projects</a><a href="class-projects.html">Class Projects</a><a href="#approach">Engineering</a><a href="cv.html">CV</a><a class="pill" href="#contact">Contact</a></div>
   </nav>
 </header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="name">
-    <div>
+    <div class="garden-title">
+      <img class="hero-ornament" src="art/filigree.svg" alt="" width="288" height="84">
+      <h1 id="name">Disthorn Suttawet</h1>
       <p class="eyebrow">Robotics &amp; automation · FIBO, KMUTT</p>
-      <h1 id="name">Disthorn<br><em>Suttawet</em></h1>
-      <p class="lede">I build robots that move, see, and find their way. My work spans quadruped locomotion, autonomous racing, and robot control.</p>
-      <a class="pill primary" href="#work">Explore my projects</a>
     </div>
-    <figure class="hero-print">
-      <div class="tape" aria-hidden="true"></div>
-      <img src="quadruped.svg" alt="Illustrated quadruped robot with four articulated legs on gridded notebook paper" width="560" height="420" fetchpriority="high">
-      <figcaption>Quadruped locomotion <span aria-hidden="true">✧</span></figcaption>
-    </figure>
   </section>
+
+  <div class="journal-intro">
+    <div class="intro-letter">
+      <p class="lede">I build robots that move, see, and find their way. My work spans quadruped locomotion, autonomous racing, and robot control.</p>
+      <div class="actions"><a class="pill primary" href="#work">Explore projects</a><a class="pill" href="cv.html">Read my CV</a></div>
+    </div>
+    <nav class="index-note" aria-label="Notebook index">
+      <span aria-hidden="true">˚₊‧ ୨୧ ‧₊˚</span>
+      <a href="class-projects.html">Class Projects</a>
+      <a href="#approach">Engineering notes</a>
+      <a href="#about">About me</a>
+      <a href="high-school/">High school archive</a>
+    </nav>
+  </div>
 
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="section-heading"><h2 id="work-title">Selected <em>projects</em></h2></div>
@@ -37,25 +52,43 @@
         <span class="category">Legged robotics · Jun–Jul 2026</span>
         <h3>From simulation to the Unitree B1</h3>
         <p>Built a sim-to-real pipeline for a quadruped locomotion policy during my Brain Lab internship at VISTEC.</p>
-        <details><summary>Project notes</summary><p>I configured the robot model, integrated the simulation and hardware environments, and implemented control interfaces. I then trained, tested, and deployed the locomotion policy.</p></details>
+        <details><summary>Read the case study</summary>
+          <dl class="case-notes">
+            <dt>Goal</dt><dd>Deploy a locomotion policy trained in simulation on the Unitree B1.</dd>
+            <dt>Implementation</dt><dd>I configured the robot model, integrated the simulator and hardware environments, and implemented the control interfaces needed for testing and deployment.</dd>
+            <dt>Outcome</dt><dd>I completed policy training, testing, and deployment on the robot.</dd>
+          </dl>
+        </details>
       </article>
       <article class="project blue">
         <span class="category">Autonomous vehicles · Jan–May 2026</span>
         <h3>F1TENTH autonomous racing</h3>
         <p>Developed navigation and obstacle avoidance for a 1/10-scale Ackermann-steered race car.</p>
-        <details><summary>Project notes</summary><p>I used 2D LiDAR for mapping and integrated autonomous driving control for the platform. I also implemented obstacle avoidance for racing.</p></details>
+        <details><summary>Read the case study</summary>
+          <dl class="case-notes">
+            <dt>Goal</dt><dd>Navigate a 1/10-scale Ackermann-steered vehicle around obstacles.</dd>
+            <dt>Implementation</dt><dd>I used 2D LiDAR for mapping and developed the autonomous driving and obstacle-avoidance logic for the platform.</dd>
+            <dt>Outcome</dt><dd>The project combined mapping, driving control, and obstacle avoidance on the same vehicle platform.</dd>
+          </dl>
+        </details>
       </article>
       <article class="project cream">
         <span class="category">Robot control · Jan–May 2025</span>
         <h3>Two-joint robotic arm plotter</h3>
         <p>Designed the control system for a prismatic–revolute arm and achieved less than 0.2 mm error on both joints.</p>
-        <details><summary>Project notes</summary><p>I combined PID control and trajectory generation with Kalman filtering, compensation techniques, and DC motor parameter estimation.</p></details>
+        <details><summary>Read the case study</summary>
+          <dl class="case-notes">
+            <dt>Goal</dt><dd>Control a plotter with one translating joint and one rotating joint.</dd>
+            <dt>Implementation</dt><dd>I combined PID control and trajectory generation with Kalman filtering, compensation techniques, and DC motor parameter estimation.</dd>
+            <dt>Measured result</dt><dd>Less than 0.2 mm error on both joints.</dd>
+          </dl>
+        </details>
       </article>
       <article class="project cream">
         <span class="category">Perception · Aug–Dec 2025</span>
         <h3>Tomato surface inspection</h3>
         <p>Contributed to a machine vision algorithm that estimates the depth of cracks for quality inspection.</p>
-        <details><summary>Project notes</summary><p>I used OpenCV to demonstrate structured-light depth inspection, with the aim of assessing surface cracks rather than only detecting their presence.</p></details>
+        <details><summary>Project notes</summary><p>I used OpenCV to demonstrate how structured light could estimate the depth of surface cracks.</p></details>
       </article>
     </div>
     <div class="notebook">
@@ -64,7 +97,37 @@
       <details><summary>CARVER mobile robot localization</summary><p>Built a ROS-based localization system using vehicle kinematics and explored Fast-LIO SLAM, Pure Pursuit, Stanley, and combined path-following controllers.</p></details>
       <details><summary>Rotary inverted pendulum</summary><p>Modeled and simulated the pendulum, derived its kinematics and dynamics for LQR and energy-based control, and generated a URDF for visualization in ROS.</p></details>
       <details><summary>Autonomous motion prediction</summary><p>Explored the Waymo Open Motion Dataset and used PyTorch to study multimodal motion prediction.</p></details>
+      <details><summary>Speech and motion analysis</summary><p>Used speech-to-text, MediaPipe, and OpenCV to study movement patterns associated with child speech development.</p></details>
+      <details><summary>Embedded ball launcher</summary><p>Designed and integrated the electrical circuitry for an embedded ball launcher.</p></details>
     </div>
+  </section>
+
+  <section class="course-directory" aria-labelledby="course-directory-title">
+    <div class="section-heading"><h2 id="course-directory-title"><a href="class-projects.html">Class <em>projects</em></a></h2></div>
+    <ul class="course-links">
+      <li><a href="class-projects.html#course-fra502">Advanced Robotic Control &amp; Simulation with ROS 2</a></li>
+      <li><a href="class-projects.html#course-fra532">Mobile Robot</a></li>
+      <li><a href="class-projects.html#course-machine-learning">Machine Learning</a></li>
+    </ul>
+  </section>
+
+  <section id="approach" aria-labelledby="approach-title">
+    <div class="section-heading"><h2 id="approach-title">Engineering <em>decisions</em></h2></div>
+    <div class="decision-sheet">
+      <article><h3>Model before choosing a controller</h3><p>For the rotary inverted pendulum, I derived the kinematics and dynamics first, then used the model to simulate LQR and energy-based control. I generated a URDF for ROS visualization.</p></article>
+      <article><h3>Choose sensing for the question</h3><p>To estimate the depth of a crack, I contributed to a structured-light inspection method in OpenCV.</p></article>
+      <article><h3>Keep gait changes continuous</h3><p>For the Unitree B1, I implemented a hierarchical controller that combines coupled central pattern generators with reinforcement learning to support continuous gait transitions.</p></article>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-labelledby="tools-title">
+    <div class="section-heading"><h2 id="tools-title">Tools I <em>work with</em></h2></div>
+    <dl class="tool-list">
+      <div><dt>Control &amp; modeling</dt><dd>PID, LQR, Kalman filtering, trajectory generation, MATLAB</dd></div>
+      <div><dt>Autonomy &amp; vision</dt><dd>ROS, Fast-LIO, LiDAR, OpenCV, MediaPipe</dd></div>
+      <div><dt>Learning &amp; simulation</dt><dd>PyTorch, Isaac Sim, MuJoCo, CoppeliaSim, Gazebo</dd></div>
+      <div><dt>Programming &amp; hardware</dt><dd>Python, C/C++, Git, circuit design, microcontroller interfacing</dd></div>
+    </dl>
   </section>
 
   <section class="about" id="about" aria-labelledby="about-title">
@@ -84,9 +147,15 @@
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <svg viewBox="0 0 76 42" width="70" height="39" aria-hidden="true"><path d="M37 19C27 7 11 1 7 10c-4 9 1 19 11 17 8-2 14-4 19-6m2-2C49 7 65 1 69 10c4 9-1 19-11 17-8-2-14-4-19-6M37 23 28 38l-5-6-7 1m23-10 9 15 5-6 7 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="20" rx="4" ry="5" fill="#FADADD" stroke="currentColor" stroke-width="1.6"/></svg>
     <h2 id="contact-title">Let’s <em>talk robotics</em></h2>
-    <a class="pill primary" href="mailto:ioonza1d@gmail.com">Email Disthorn</a>
+    <div class="actions">
+      <a class="pill primary" href="mailto:ioonza1d@gmail.com">Email Disthorn</a>
+      <a class="pill" href="tel:+66633482719"><svg class="contact-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 3 3 5-2 2a14 14 0 0 0 6 6l2-2 5 3v3a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3Z"/></svg> 063-3482719</a>
+      <a class="pill" href="https://www.linkedin.com/in/disthorn-suttawet/">LinkedIn</a>
+      <a class="pill" href="https://github.com/i-oon">GitHub</a>
+    </div>
   </section>
 </main>
-<footer class="wrap footer"><span>Disthorn Suttawet</span><a href="#top">Back to top</a></footer>
+<footer class="wrap footer"><span>Disthorn Suttawet</span><span aria-hidden="true">⊹₊ ⋆ ♡ ⋆ ₊⊹</span><a href="#top">Back to top</a></footer>
+</div>
 </body>
 </html>

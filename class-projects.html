@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Coursework and lab demos by Disthorn Suttawet in Advanced Robotic Control &amp; Simulation with ROS 2, Mobile Robot, and Machine Learning.">
+<title>Class Projects · Disthorn Suttawet</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="diary.css">
+</head>
+<body class="portfolio-page class-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="diary-frame" id="top">
+<header class="site-header">
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="wordmark" href="./">Disthorn <span aria-hidden="true">୨୧</span></a>
+    <div class="nav-links"><a href="./#work">Projects</a><a href="class-projects.html" aria-current="page">Class Projects</a><a href="cv.html">CV</a><a class="pill" href="./#contact">Contact</a></div>
+  </nav>
+</header>
+<main class="wrap" id="main">
+  <header class="hero class-hero">
+    <div class="garden-title">
+      <img class="hero-ornament" src="art/filigree.svg" alt="" width="288" height="84">
+      <h1>Class Projects</h1>
+    </div>
+  </header>
+  <nav class="course-index" aria-label="Courses">
+    <a class="pill" href="#course-fra502">FRA502 · Advanced Robotic Control &amp; Simulation with ROS 2</a>
+    <a class="pill" href="#course-fra532">FRA532 · Mobile Robot</a>
+    <a class="pill" href="#course-machine-learning">Machine Learning</a>
+  </nav>
+  <section class="course-section" id="course-fra502" aria-labelledby="course-fra502-title">
+    <div class="section-heading">
+      <p class="category">FRA502</p>
+      <h2 id="course-fra502-title">Advanced Robotic Control &amp; Simulation with ROS 2</h2>
+    </div>
+    <div class="course-projects">
+      <article class="project notebook" id="fra502" aria-labelledby="fra502-title">
+        <span class="category">LAB4 · ROS 2</span>
+        <h3 id="fra502-title">Three-Joint Robotic Arm Control</h3>
+        <p>Built a ROS 2 system for a simulated three-joint robotic arm, with point-to-point motion, keyboard teleoperation, and autonomous movement between reachable targets.</p>
+        <figure class="project-demo">
+          <video controls playsinline preload="none" width="960" height="540" poster="media/fra502-rviz.webp" aria-label="RViz recording of the FRA502 robotic arm moving between Cartesian targets" aria-describedby="fra502-caption">
+            <source src="media/fra502-rviz.mp4" type="video/mp4">
+            <a href="media/fra502-rviz.mp4">Download the demo video</a>
+          </video>
+          <figcaption id="fra502-caption">RViz2 recording · The arm uses inverse kinematics to move between Cartesian targets.</figcaption>
+        </figure>
+        <details>
+          <summary>Read the case study</summary>
+          <dl class="case-notes">
+            <dt>Control</dt><dd>Used inverse kinematics for position targets and Jacobian-based control for Cartesian velocity commands in either the world frame or the end-effector frame.</dd>
+            <dt>Constraints</dt><dd>Checked workspace and joint limits and used singular value decomposition to detect when the arm was near a singularity.</dd>
+            <dt>Simulation</dt><dd>Defined the arm with URDF and Xacro and used an RViz2 launch setup to visualize its joint states and end-effector motion.</dd>
+          </dl>
+        </details>
+      </article>
+      <article class="project notebook" id="multiverse-mission" aria-labelledby="multiverse-title">
+        <span class="category">Exam 1 · Team project · ROS 2</span>
+        <h3 id="multiverse-title">Multiverse Mission</h3>
+        <p>In this two-world Turtlesim+ simulation, a keyboard-controlled turtle places markers in one world. Four autonomous turtles then recreate the pattern in the other.</p>
+        <figure class="project-demo">
+          <video controls playsinline preload="none" width="1102" height="600" poster="media/multiverse-mission.webp" aria-label="Full Turtlesim+ mission from waypoint recording to the Eraser’s final cleanup pass" aria-describedby="multiverse-caption">
+            <source src="media/multiverse-mission.mp4" type="video/mp4">
+            <a href="media/multiverse-mission.mp4">Download the demo video</a>
+          </video>
+          <figcaption id="multiverse-caption">Full Turtlesim+ run · Save four waypoint batches, watch four agents replay the pattern and meet at a shared point, then follow the Eraser across both worlds until the simulator reports completion.</figcaption>
+        </figure>
+        <details>
+          <summary>How the two worlds communicate</summary>
+          <dl class="case-notes">
+            <dt>Separate worlds</dt><dd>Each simulator and turtle runs under its own ROS 2 namespace, so the same pose-feedback controller can be reused across agents.</dd>
+            <dt>Waypoint replay</dt><dd>The teleoperation scheduler saves four batches of marker coordinates as YAML. Each copy agent loads one batch and places markers at those coordinates.</dd>
+            <dt>Rendezvous and cleanup</dt><dd>The agents wait for every batch to finish before accepting a shared rendezvous point. An eraser agent then switches between worlds to clear markers and turtles.</dd>
+          </dl>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section class="course-section" id="course-fra532" aria-labelledby="course-fra532-title">
+    <div class="section-heading">
+      <p class="category">FRA532</p>
+      <h2 id="course-fra532-title">Mobile Robot</h2>
+    </div>
+    <div class="course-projects">
+      <article class="project notebook" id="fra532" aria-labelledby="fra532-title">
+        <span class="category">LAB1 · ROS 2</span>
+        <h3 id="fra532-title">Mobile Robot Localization &amp; Mapping</h3>
+        <p>Compared wheel odometry, sensor fusion, LiDAR scan matching, and graph-based SLAM on three recorded mobile robot runs.</p>
+        <figure class="project-demo">
+          <video controls playsinline preload="none" width="960" height="540" poster="media/fra532/slam-replay.webp" aria-label="RViz recording of the occupancy grid forming as the robot traverses the corridor" aria-describedby="fra532-caption">
+            <source src="media/fra532/slam-replay.mp4" type="video/mp4">
+            <a href="media/fra532/slam-replay.mp4">Download the mapping demo</a>
+          </video>
+          <figcaption id="fra532-caption">RViz recording from the lab · Watch the occupancy map take shape as the recorded robot run is replayed.</figcaption>
+        </figure>
+        <details>
+          <summary>Dataset validation</summary>
+          <p>Before comparing the algorithms, I checked ROS bag timestamps, message rates, IMU readings, and wheel velocities. The three runs covered regular driving, sharper turns, and smoother motion.</p>
+        </details>
+        <details>
+          <summary>Part 1 · EKF sensor fusion</summary>
+          <p>I implemented an extended Kalman filter that used wheel odometry for prediction and IMU measurements to update the estimate. On Sequence 00, the estimated end-to-start position gap fell from 4.36 m to 3.25 m.</p>
+          <figure class="project-demo">
+            <a href="media/fra532/ekf.webp"><img src="media/fra532/ekf.webp" width="1442" height="1000" alt="Plots comparing wheel odometry and EKF estimates for Sequence 00" loading="lazy"></a>
+            <figcaption>Sequence 00 · Wheel odometry and EKF estimates</figcaption>
+          </figure>
+        </details>
+        <details>
+          <summary>Part 2 · LiDAR odometry refinement with ICP</summary>
+          <p>I used the EKF pose to initialize scan-to-map iterative closest point. It reduced the end-to-start gap to 1.02 m on Sequence 00, but produced a larger gap on the smoother Sequence 02. The method matched scans locally.</p>
+          <figure class="project-demo">
+            <a href="media/fra532/icp.webp"><img src="media/fra532/icp.webp" width="1450" height="802" alt="Trajectory comparison across wheel odometry, EKF, and ICP for Sequence 00" loading="lazy"></a>
+            <figcaption>Sequence 00 · Wheel, EKF, and ICP trajectories</figcaption>
+          </figure>
+        </details>
+        <details>
+          <summary>Part 3 · Loop closure with SLAM Toolbox</summary>
+          <p>I configured SLAM Toolbox to use the EKF estimate and 2D LiDAR to build an occupancy grid. Loop closures link revisited places in the pose graph, allowing the solver to adjust earlier poses and improve map alignment.</p>
+          <figure class="project-demo">
+            <a href="media/fra532/slam.webp"><img src="media/fra532/slam.webp" width="820" height="756" alt="Occupancy grid map produced by SLAM Toolbox for Sequence 00" loading="lazy"></a>
+            <figcaption>Sequence 00 · Occupancy grid from graph-based SLAM</figcaption>
+          </figure>
+        </details>
+      </article>
+      <article class="project notebook" id="fra532-planning" aria-labelledby="fra532-planning-title">
+        <span class="category">LAB3 · Team project · Apr 2026</span>
+        <h3 id="fra532-planning-title">Campus Route Planning Under Constraints</h3>
+        <p>Worked with Bhumipat Ngamphueak to plan robot routes on a KMUTT campus map. We compared search algorithms, optimized a six-stop tour, and tested how road rules and turning constraints change the routes.</p>
+        <figure class="project-demo">
+          <video controls playsinline preload="none" width="768" height="592" poster="media/fra532-planning/planning-demo.webp" aria-label="Lab animations showing A-star terrain-cost search and kinodynamic RRT-star on the campus map" aria-describedby="fra532-planning-caption">
+            <source src="media/fra532-planning/planning-demo.mp4" type="video/mp4">
+            <a href="media/fra532-planning/planning-demo.mp4">Download the planning demo</a>
+          </video>
+          <figcaption id="fra532-planning-caption">FIBO to S9 · Two lab animations show A* with terrain costs and kinodynamic RRT* with turning constraints.</figcaption>
+        </figure>
+        <details>
+          <summary>Part 1 · Point-to-point planning</summary>
+          <p>Compared A*, breadth-first search, greedy best-first search, and RRT* on an occupancy grid. For my FIBO-to-S9 route, A* found a path with a cost of 1,709.4 map pixels. Greedy best-first search ran faster but returned a higher-cost route.</p>
+          <figure class="project-demo">
+            <a href="media/fra532-planning/routes.webp"><img src="media/fra532-planning/routes.webp" width="1286" height="1000" alt="Candidate paths across the campus map from FIBO to S9" loading="lazy"></a>
+            <figcaption>FIBO to S9 · Routes produced by the four planners</figcaption>
+          </figure>
+        </details>
+        <details>
+          <summary>Part 2 · Multi-stop route optimization</summary>
+          <p>Used A* path costs between stops to solve a traveling salesperson problem. Reordering the six stops reduced the round-trip route cost by 39.8% compared with visiting them in the original order.</p>
+          <figure class="project-demo">
+            <a href="media/fra532-planning/tsp.webp"><img src="media/fra532-planning/tsp.webp" width="1440" height="667" alt="Side-by-side comparison of the original six-stop route and the optimized tour" loading="lazy"></a>
+            <figcaption>Original stop order and optimized tour</figcaption>
+          </figure>
+        </details>
+        <details>
+          <summary>Part 3 · One-way lanes, terrain costs, and turning limits</summary>
+          <p>Evaluated one-way roads and a threefold cost penalty for crossing building cells. I reran the S9 greedy best-first comparison and reproduced an increase from 2,176.9 to 3,525.3 map-pixel cost units under the building penalty. The lab also explored heading-aware RRT* for a vehicle with turning limits.</p>
+          <figure class="project-demo">
+            <a href="media/fra532-planning/constraints.webp"><img src="media/fra532-planning/constraints.webp" width="1440" height="604" alt="Greedy best-first route comparison with and without a building cost penalty" loading="lazy"></a>
+            <figcaption>Local rerun · Unconstrained search and search with a building penalty</figcaption>
+          </figure>
+        </details>
+      </article>
+    </div>
+  </section>
+  <section class="course-section" id="course-machine-learning" aria-labelledby="course-machine-learning-title">
+    <div class="section-heading"><h2 id="course-machine-learning-title">Machine Learning</h2></div>
+    <div class="course-projects">
+      <article class="project notebook" id="ml-hw1" aria-labelledby="ml-hw1-title">
+        <span class="category">Homework 1 · Team assignment</span>
+        <h3 id="ml-hw1-title">Hospital Charge Prediction</h3>
+        <p>Used linear regression to estimate hospital charges on the SUPPORT2 dataset.</p>
+        <details>
+          <summary>Leakage and feature selection</summary>
+          <p>Compared filter and wrapper feature selection, including recursive feature elimination. A cost variable was derived from the target charges, so we excluded it from the valid model comparison. Forward and backward selection achieved a test R² of 0.6721.</p>
+          <figure class="project-demo">
+            <a href="media/machine-learning/hospital-charges.webp"><img src="media/machine-learning/hospital-charges.webp" width="1280" height="315" alt="Actual and predicted hospital charges for the forward and backward selection model" loading="lazy"></a>
+            <figcaption>Held-out hospital charges · Actual versus predicted</figcaption>
+          </figure>
+        </details>
+      </article>
+      <article class="project notebook" id="ml-hw2" aria-labelledby="ml-hw2-title">
+        <span class="category">Homework 2 · Team assignment</span>
+        <h3 id="ml-hw2-title">Mortality Classification</h3>
+        <p>Used logistic regression to classify the recorded mortality outcome in SUPPORT2.</p>
+        <details>
+          <summary>Model evaluation</summary>
+          <p>Compared filter selection, forward selection, backward elimination, and recursive feature elimination using confusion matrices, ROC curves, and calibration plots. The saved backward-elimination ROC curve reports an AUC of 0.82 on the test split.</p>
+          <figure class="project-demo">
+            <a href="media/machine-learning/mortality-roc.webp"><img src="media/machine-learning/mortality-roc.webp" width="683" height="547" alt="Test ROC curve for the backward-elimination logistic regression model" loading="lazy"></a>
+            <figcaption>Backward elimination · Test ROC curve</figcaption>
+          </figure>
+        </details>
+      </article>
+      <article class="project notebook" id="ml-final" aria-labelledby="ml-final-title">
+        <span class="category">Final project · Team project</span>
+        <h3 id="ml-final-title">Community-Level Violent Crime Rate Prediction</h3>
+        <p>Compared regression models for estimating violent crimes per 100,000 residents using the UCI Communities and Crime Unnormalized dataset.</p>
+        <details>
+          <summary>Model comparison and limitations</summary>
+          <p>Compared linear regression, decision trees, random forests, k-nearest neighbors, and neural networks with filter and wrapper feature selection. The wrapper-selected random forest led the notebook’s test comparison with R² of 0.6439, though its training R² of 0.9510 showed a substantial train–test gap.</p>
+          <figure class="project-demo">
+            <a href="media/machine-learning/crime-random-forest.webp"><img src="media/machine-learning/crime-random-forest.webp" width="1280" height="315" alt="Side-by-side test plots comparing random forests trained with filter-selected and wrapper-selected features" loading="lazy"></a>
+            <figcaption>Random forest · Test predictions with filter versus wrapper feature selection</figcaption>
+          </figure>
+        </details>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><a href="./">Back to portfolio</a><span aria-hidden="true">⊹₊ ⋆ ♡ ⋆ ₊⊹</span><a href="#top">Back to top</a></footer>
+</div>
+</body>
+</html>
